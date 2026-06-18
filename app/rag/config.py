@@ -8,7 +8,7 @@ load_dotenv()
 
 @dataclass(frozen=True)
 class Settings:
-    llm_provider: str = os.getenv("LLM_PROVIDER", "openai")
+    llm_provider: str = os.getenv("LLM_PROVIDER", "local_extractive")
     embedding_provider: str = os.getenv("EMBEDDING_PROVIDER", "local")
 
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
@@ -34,6 +34,9 @@ class Settings:
     chunk_size: int = int(os.getenv("CHUNK_SIZE", "800"))
     chunk_overlap: int = int(os.getenv("CHUNK_OVERLAP", "120"))
     top_k: int = int(os.getenv("TOP_K", "5"))
+
+    rag_min_similarity: float = float(os.getenv("RAG_MIN_SIMILARITY", "0.55"))
+    answer_source_limit: int = int(os.getenv("ANSWER_SOURCE_LIMIT", "3"))
 
 
 settings = Settings()
