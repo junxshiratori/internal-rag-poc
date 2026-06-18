@@ -77,3 +77,40 @@ class DocumentChunk:
         }
 
         return {**base_metadata, **self.metadata}
+
+
+@dataclass
+class SearchResult:
+    """
+    ベクトル検索結果。
+    """
+
+    id: str
+    text: str
+    metadata: dict[str, Any]
+    distance: float
+    similarity: float
+
+    @property
+    def file_name(self) -> str:
+        return str(self.metadata.get("file_name", ""))
+
+    @property
+    def file_type(self) -> str:
+        return str(self.metadata.get("file_type", ""))
+
+    @property
+    def page_number(self) -> int | str:
+        return self.metadata.get("page_number", "")
+
+    @property
+    def line_start(self) -> int | str:
+        return self.metadata.get("line_start", "")
+
+    @property
+    def line_end(self) -> int | str:
+        return self.metadata.get("line_end", "")
+
+    @property
+    def row_number(self) -> int | str:
+        return self.metadata.get("row_number", "")

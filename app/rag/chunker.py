@@ -186,12 +186,23 @@ def estimate_line_range(
     """
     元Documentに行番号がある場合、チャンクの行番号範囲を推定する。
 
-    Markdown / CSVではline_startを保持している。
-    PDFではページ番号を使うため、行番号はNoneでよい。
+    Markdown:
+        チャンク内の改行数から行番号を推定する。
+
+    CSV:
+        1レコードを複数行テキストに変換しているため、
+        内部テキストの改行をCSVの物理行として数えない。
+        CSVでは元のline_start / line_endをそのまま返す。
+
+    PDF:
+        ページ番号を根拠に使うため、行番号はNoneでよい。
     """
 
     if document.line_start is None:
         return None, None
+
+    if document.file_type == "csv" or document.row_number is not None:
+        return document.line_start, document.line_end
 
     text_before_chunk = document.text[:char_start]
     chunk_text = document.text[char_start:char_end]
