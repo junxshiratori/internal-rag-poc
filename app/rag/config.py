@@ -9,13 +9,18 @@ load_dotenv()
 @dataclass(frozen=True)
 class Settings:
     llm_provider: str = os.getenv("LLM_PROVIDER", "openai")
-    embedding_provider: str = os.getenv("EMBEDDING_PROVIDER", "openai")
+    embedding_provider: str = os.getenv("EMBEDDING_PROVIDER", "local")
 
     openai_api_key: str = os.getenv("OPENAI_API_KEY", "")
     openai_chat_model: str = os.getenv("OPENAI_CHAT_MODEL", "gpt-4.1-mini")
     openai_embedding_model: str = os.getenv(
         "OPENAI_EMBEDDING_MODEL",
         "text-embedding-3-small",
+    )
+
+    local_embedding_model: str = os.getenv(
+        "LOCAL_EMBEDDING_MODEL",
+        "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
     )
 
     chroma_persist_dir: str = os.getenv("CHROMA_PERSIST_DIR", "./data/chroma")

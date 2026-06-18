@@ -40,3 +40,9 @@ htmlcov/
 dist/
 build/
 *.egg-info/
+
+# Vim swap files
+*.swp
+*.swo
+.*.swp
+.*.swo
