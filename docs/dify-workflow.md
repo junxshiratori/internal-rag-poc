@@ -39,7 +39,7 @@ http://127.0.0.1:8000/ask
 
 ngrok利用時:
 
-https://xxxx.ngrok-free.dev/ask
+https://your-public-rag-api.example.com/ask
 
 ## Request JSON
 
@@ -90,7 +90,7 @@ POST
 
 URL:
 
-https://xxxx.ngrok-free.dev/ask
+https://your-public-rag-api.example.com/ask
 
 Headers:
 
